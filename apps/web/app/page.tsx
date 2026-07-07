@@ -1,6 +1,7 @@
 import Image, { type ImageProps } from "next/image";
 import { Button } from "@repo/ui/button";
 import styles from "./page.module.css";
+import { prisma } from "@repo/db";
 
 type Props = Omit<ImageProps, "src"> & {
   srcLight: string;
@@ -18,7 +19,8 @@ const ThemeImage = (props: Props) => {
   );
 };
 
-export default function Home() {
+export default async function Home() {
+  const user = await prisma.user.findFirst();
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -32,12 +34,12 @@ export default function Home() {
           priority
         />
         <ol>
+          <li>{user?.email ?? "No user added yet"}</li>
           <li>
             Get started by editing <code>apps/web/app/page.tsx</code>
           </li>
           <li>Save and see your changes instantly.</li>
         </ol>
-
         <div className={styles.ctas}>
           <a
             className={styles.primary}
