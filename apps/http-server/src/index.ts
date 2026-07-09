@@ -11,7 +11,7 @@ app.get("/", async (req, res) => {
   const user = await prisma.user.findFirst({});
   res.json({
     success: true,
-    message: "User registerd successfully!",
+    message: "User fetched successfully!",
     email: user?.email,
   });
 });
